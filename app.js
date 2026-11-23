@@ -1,3 +1,34 @@
+// Reflow manual skill lines into mobile paragraphs; retain the desktop source.
+const mobileSkillGroups = {
+ 'line-265':[3,2], 'line-271':[2,1,1,1], 'line-277':[1,1,1,1,4],
+ 'line-295':[4,1,1,2,1], 'line-305':[2,3,1], 'line-312':[2,1],
+ 'line-321':[1,3,1], 'line-327':[1,1,2,3,1],
+ 'line-340':[2,1,2,1,1,1,1,1,1,2,2,1,1,1,2],
+ 'line-363':[1,2,1], 'line-385':[1,1,2,2,1,2,1],
+ 'line-396':[2,1,1], 'line-401':[2,1], 'line-405':[1,1,1,2],
+ 'line-411':[1,1,1,2,1,1], 'line-419':[1,1,2],
+ 'line-429':[3], 'line-433':[3,1], 'line-438':[3],
+ 'line-442':[3], 'line-446':[3,1,3], 'line-461':[3,1,1,1,1],
+ 'line-478':[1,2,1,1,2], 'line-506':[1,1,1,2,1],
+ 'line-518':[1,1,2,1,1,1,2,1,2]
+};
+for (const note of document.querySelectorAll('.player-note')) {
+ const copy = note.querySelector('.player-copy');
+ const lines = [...copy.querySelectorAll('.note-line')].map(line => line.textContent.trim().replace(/\s+/g, ' '));
+ const paragraphs = document.createElement('div');
+ paragraphs.className = 'mobile-skill-copy';
+ const specified = mobileSkillGroups[note.id];
+ const groups = specified && specified.reduce((sum, size) => sum + size, 0) === lines.length ? specified : lines.map(() => 1);
+ let offset = 0;
+ for (const size of groups) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = lines.slice(offset, offset + size).join(' ');
+  offset += size;
+  paragraphs.append(paragraph);
+ }
+ copy.append(paragraphs);
+}
+
 const board=document.getElementById('board'),cards=new Map(),dialog=document.getElementById('player-dialog');let mode='roles';const galleryObservers=[];
 // Keep the original main collection. Ref 3 is the extra, duplicate Dembele shirt.
 const allRefs=new Set(DATA.roles.flatMap(r=>r.images));

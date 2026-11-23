@@ -152,3 +152,14 @@ footer{background:#0c0b09;color:var(--gold)}footer span{color:var(--ink)}
 @media(min-width:601px){.player-visual>img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:60%;max-height:calc(100% - 112px);width:auto;max-width:86%}.player-visual>div{position:absolute;left:28px;right:28px;bottom:24px}}
 @media(max-width:600px){.player-visual{grid-template-rows:minmax(0,1fr);align-items:center}.player-visual>img{grid-row:1;align-self:center;justify-self:center}.player-visual>div{grid-row:1;grid-column:1;align-self:center}}
 
+
+/* Mobile reading rhythm shared by player dialogs and Skills of legends. */
+.mobile-skill-copy{display:none}
+@media(max-width:800px){
+ #notes .player-copy>.note-line,#selected-skills .player-copy>.note-line{display:none}
+ #notes .player-copy,#selected-skills .player-copy{min-width:0;max-width:100%;overflow:visible}
+ #notes .mobile-skill-copy,#selected-skills .mobile-skill-copy{display:block;min-width:0;max-width:100%;font-family:var(--body-font);font-size:13px;line-height:1.95;font-weight:400;text-align:left;word-break:keep-all;overflow-wrap:anywhere;white-space:normal}
+ .mobile-skill-copy p{margin:0 0 1em;font:inherit;color:inherit;letter-spacing:normal}
+ .mobile-skill-copy p:last-child{margin-bottom:0}
+ #selected-skills{overflow-x:hidden}
+}
