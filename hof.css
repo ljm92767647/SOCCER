@@ -420,3 +420,9 @@ header nav a[aria-current="page"]::after{background:linear-gradient(90deg,transp
 .hof-page-cover[hidden]{display:none}
 body.hof-covering{overflow:hidden}
 body.hof-arriving>header,body.hof-arriving>main,body.hof-arriving>a.back{opacity:0}
+
+/* Match the basketball trophy anchor on desktop and mobile. */
+.hof-trophy{left:69.8%!important;top:14.8%!important;height:49.5%!important}
+.hof-trophy img{filter:none!important}
+
+.hof-trophy .hof-trophy-art{display:block;height:100%;width:auto;max-height:none;max-width:none;overflow:hidden;filter:none}
