@@ -375,3 +375,42 @@ header nav a[aria-current="page"]::after{background:linear-gradient(90deg,transp
   text-align:center!important}
  #player-dialog .player-visual h2{font-size:19px!important}
 }
+
+/* ═══ 트로피를 워드마크 기준 비율로 고정 (PC·모바일 동일 배치) ═══ */
+.hof-hero{display:block!important;align-self:center}
+#home-title{flex:none!important;width:100%!important;display:block!important}
+.hof-wmwrap{position:relative;display:block;line-height:0;
+ width:min(100%, calc(70svh * 1.166))}
+.hof-wm{display:block;width:100%!important;height:auto!important;max-height:none!important;max-width:none!important}
+.hof-trophy{position:absolute!important;left:69.5%!important;top:14.8%!important;height:49.5%!important;
+ width:auto!important;margin:0!important;transform:none!important;flex:none!important;z-index:3;line-height:0}
+.hof-trophy img{display:block;height:100%!important;width:auto!important;max-height:none!important;
+ max-width:none!important;
+ filter:drop-shadow(0 22px 34px rgba(0,0,0,.7)) drop-shadow(0 2px 26px rgba(190,156,96,.14))}
+@media(max-width:860px){
+ .hof-trophy{left:69.5%!important;top:14.8%!important;height:49.5%!important;transform:none!important}
+ .hof-wmwrap{width:min(100%, calc(42svh * 1.166))}
+}
+
+/* ── 전환: 암막 위에 트로피만 ── */
+.hof-veil{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:0;background:#060304}
+body.hof-leaving .hof-trophy{z-index:96!important}
+body.hof-leaving #home.entry-screen{z-index:96;position:relative}
+body.hof-leaving .hof-wmwrap{position:relative;z-index:96}
+body.hof-entering main>section:not([hidden]){animation:hofRise .78s cubic-bezier(.16,.84,.26,1) both}
+@keyframes hofRise{from{opacity:0;transform:translateY(16px) scale(.994)}to{opacity:1;transform:none}}
+
+/* ── PLAY TO LEARN(시그니처) 모드에서도 같은 액자 ── */
+#board.single .jersey,#board.signature .jersey,#board.single.signature .jersey,
+#board.single .uniform-group .jersey,#board.single.signature .uniform-group .jersey{
+ border:1px solid transparent!important;border-radius:0!important;
+ background:
+  radial-gradient(ellipse 72% 34% at 50% 104%,rgba(226,201,152,.14),transparent 70%),
+  linear-gradient(168deg,#1a212b 0%,#121822 42%,#080b10 100%) padding-box,
+  linear-gradient(160deg,rgba(232,212,170,.5),rgba(120,104,78,.14) 46%,rgba(232,212,170,.34)) border-box!important;
+ box-shadow:0 16px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)!important}
+#board.single .jersey::before,#board.signature .jersey::before,#board.single.signature .jersey::before,
+#board.single .uniform-group .jersey::before,#board.single.signature .uniform-group .jersey::before{
+ content:''!important;display:block!important;position:absolute;inset:0!important;border:0!important;
+ background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.055) 42%,transparent 52%)!important;
+ mask:none!important;-webkit-mask:none!important;pointer-events:none;z-index:1}
