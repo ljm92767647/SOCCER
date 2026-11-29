@@ -13,6 +13,14 @@
     art.innerHTML='<img src="assets/hof-trophy.png" alt="" aria-hidden="true">';
     hero.appendChild(art);
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
-  else build();
+  function headvar(){
+    var h=document.querySelector('header');
+    if(h)document.documentElement.style.setProperty('--hf-head',h.offsetHeight+'px');
+  }
+  function init(){build();headvar();
+    if(window.ResizeObserver){var h=document.querySelector('header');if(h)new ResizeObserver(headvar).observe(h);}
+    window.addEventListener('resize',headvar);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
 })();

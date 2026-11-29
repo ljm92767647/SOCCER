@@ -24,30 +24,32 @@ body:not([data-view="home"]) header nav a{color:#cab4a3}
 body:not([data-view="home"]) header nav a:hover{color:var(--hf-gold)}
 
 /* ───── 시작 화면 ───── */
-#home.entry-screen{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(300px,1fr);
- align-items:center;gap:clamp(20px,3vw,56px);
- padding:var(--header-height,64px) clamp(22px,3.6vw,58px) clamp(20px,3.6vh,44px);
- height:100svh;max-height:100svh;overflow:hidden}
+#home.entry-screen{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,1.04fr);
+ align-items:stretch;gap:clamp(16px,2.4vw,44px);
+ padding:clamp(4px,1.6vh,20px) clamp(20px,3.2vw,52px) clamp(12px,2.2vh,28px);
+ height:calc(100svh - var(--hf-head,68px));max-height:calc(100svh - var(--hf-head,68px));overflow:hidden}
 
-.hof-hero{position:relative;display:flex;align-items:center;justify-content:flex-start;
+.hof-hero{position:relative;align-self:start;display:flex;align-items:flex-start;justify-content:flex-start;
  gap:clamp(4px,1vw,22px);min-width:0}
 .hof-hero::before{content:'';position:absolute;left:-14%;top:-18%;width:118%;height:136%;
  background:radial-gradient(ellipse 50% 46% at 44% 50%,rgba(10,4,3,.62),rgba(10,4,3,.26) 56%,transparent 76%);
  pointer-events:none}
 #home-title{position:relative;z-index:2;display:block;margin:0;flex:1 1 auto;min-width:0;text-align:left}
-.hof-wm{display:block;width:100%;max-width:min(48vw,760px);height:auto;
- max-height:calc(100svh - var(--header-height,64px) - 130px);object-fit:contain;object-position:left center;
+.hof-wm{display:block;width:100%;max-width:min(51vw,820px);height:auto;
+ max-height:calc(100svh - var(--hf-head,68px) - 72px);object-fit:contain;object-position:left center;
  filter:drop-shadow(0 10px 30px rgba(0,0,0,.55))}
 #home-title .home-sport{display:block;margin:clamp(4px,.8vh,12px) 0 0 clamp(6px,.8vw,14px);
  font-family:var(--hf-sans);font-weight:500;font-size:clamp(9px,.8vw,12px);
  letter-spacing:.6em;text-indent:.6em;color:var(--hf-gold)}
-.hof-trophy{position:relative;z-index:2;flex:0 0 auto}
-.hof-trophy img{display:block;height:clamp(150px,27vh,268px);width:auto;
+.hof-trophy{position:relative;z-index:2;flex:0 0 auto;align-self:flex-start;
+ margin-top:clamp(6px,2.4vh,34px);margin-left:clamp(-28px,-1.4vw,-6px)}
+.hof-trophy img{display:block;height:clamp(160px,29vh,288px);width:auto;
  filter:drop-shadow(0 22px 34px rgba(0,0,0,.66)) drop-shadow(0 0 34px rgba(214,120,34,.2))}
 
 /* ───── 분류 3줄 (버튼이 아니라 선으로 나뉜 줄) ───── */
-.entry-grid{display:flex;flex-direction:column;gap:0;width:100%;max-width:520px;justify-self:end;
- border-top:1px solid var(--hf-line)}
+.entry-grid{display:flex;flex-direction:column;justify-content:flex-end;gap:0;width:100%;
+ max-width:660px;justify-self:end;align-self:stretch;padding-bottom:clamp(4px,2vh,26px)}
+.entry-card:first-of-type{border-top:1px solid var(--hf-line)}
 .entry-card{position:relative;display:flex;align-items:center;justify-content:space-between;
  gap:14px;padding:clamp(18px,3.1vh,34px) clamp(4px,.6vw,10px) clamp(18px,3.1vh,34px) 0;
  border-bottom:1px solid var(--hf-line);background:none;border-radius:0;overflow:visible}
@@ -67,7 +69,7 @@ body:not([data-view="home"]) header nav a:hover{color:var(--hf-gold)}
 /* ───── 모바일 ───── */
 @media(max-width:860px){
  #home.entry-screen{grid-template-columns:1fr;align-content:center;gap:clamp(18px,3.4vh,34px);
-  padding:calc(var(--header-height,56px) + 8px) 16px 20px}
+  padding:clamp(4px,1.4vh,14px) 16px 16px;height:calc(100svh - var(--hf-head,56px));max-height:none}
  .hof-hero{gap:6px;align-items:center}
  .hof-hero::before{left:-18%;width:136%}
  .hof-wm{max-width:none;max-height:38svh}
