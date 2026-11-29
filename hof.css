@@ -110,3 +110,150 @@ body:not([data-view="home"]){background-image:radial-gradient(ellipse 105% 110% 
 /* Keep the reference facets tucked into the upper-left corner. */
 body[data-view="home"]{background-size:88% auto,cover;background-position:-5vw -2.8vw,center}
 @media(max-width:860px){body[data-view="home"]{background-size:88% auto,cover;background-position:-6vw -3vw,center}}
+
+/* ═══════════ PREMIUM PASS ═══════════ */
+:root{
+ --pg-cream:#fff6e6; --pg-light:#f0d9a6; --pg-gold:#d7b273; --pg-mid:#a87c3c; --pg-deep:#5e421d;
+ --pg-hair:rgba(215,178,115,.26); --pg-hair2:rgba(215,178,115,.13);
+ --pg-ink:#0b0605;
+ --pg-serif:'DM Serif Display',Georgia,serif;
+ --pg-sans:'DM Sans','S-Core Dream',system-ui,sans-serif;
+}
+
+/* ── 상단바 ── */
+body header{height:auto;min-height:0;padding:0 clamp(18px,3.4vw,52px);
+ display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
+body:not([data-view="home"]) header{background:linear-gradient(180deg,rgba(10,6,5,.93),rgba(10,6,5,.74));
+ border-bottom:1px solid var(--pg-hair2);backdrop-filter:blur(14px) saturate(1.1)}
+body[data-view="home"] header{background:linear-gradient(180deg,rgba(9,5,4,.62),transparent);border-bottom:0}
+header .brand{display:flex;align-items:center;gap:11px;padding:15px 0}
+header .brand{font-family:var(--pg-serif);font-weight:400;font-size:clamp(19px,1.7vw,25px);
+ letter-spacing:.015em;line-height:1;
+ background:linear-gradient(176deg,var(--pg-cream),var(--pg-light) 46%,var(--pg-gold));
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+header .brand .brand-sport{font-family:var(--pg-sans)!important;font-weight:500;font-size:9px!important;letter-spacing:.44em;
+ text-indent:.44em;line-height:1;color:var(--pg-mid);-webkit-text-fill-color:currentColor;
+ padding-left:12px;border-left:1px solid var(--pg-hair);align-self:center}
+header nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,34px);margin-left:auto}
+header nav a{position:relative;font-family:var(--pg-sans);font-weight:500;font-size:10px;
+ letter-spacing:.3em;text-transform:uppercase;color:#9a8a79;padding:7px 0;
+ transition:color .3s;text-shadow:none}
+header nav a:hover{color:var(--pg-light)}
+header nav a[aria-current="page"]{color:var(--pg-cream)}
+header nav a[aria-current="page"]::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
+ background:linear-gradient(90deg,transparent,var(--pg-gold),transparent)}
+
+/* ── 트로피: a→f 연결선 위로 ── */
+@media(min-width:861px){
+ .hof-trophy{transform:translate(-70%,-38%)}
+ .hof-trophy img{filter:drop-shadow(0 26px 38px rgba(0,0,0,.72)) drop-shadow(0 2px 30px rgba(215,178,115,.16))}
+}
+@media(max-width:860px){.hof-trophy{transform:translate(-16%,-14%)}}
+
+/* ── SOCCER 라벨 ── */
+#home-title .home-sport{display:flex;align-items:center;gap:14px;
+ font-family:var(--pg-sans);font-weight:500;font-size:clamp(10px,.84vw,13px);
+ letter-spacing:.52em;text-indent:.52em;color:var(--pg-gold);margin-top:clamp(8px,1.4vh,20px)}
+#home-title .home-sport::after{content:'';display:block;flex:1 1 auto;max-width:200px;height:1px;
+ background:linear-gradient(90deg,var(--pg-hair),transparent)}
+
+/* ── 분류 3줄 ── */
+.entry-grid{border-top:1px solid var(--pg-hair2)}
+.entry-card{border-bottom:1px solid var(--pg-hair2);gap:clamp(14px,1.6vw,26px);
+ transition:background .45s cubic-bezier(.2,.7,.2,1)}
+.entry-card:first-of-type{border-top:0}
+.entry-card::before{font-family:var(--pg-sans);font-weight:500;font-size:9.5px;letter-spacing:.36em;
+ color:var(--pg-mid);width:clamp(34px,3vw,48px);transition:color .35s}
+.entry-card-title{font-family:var(--pg-serif);font-weight:400;letter-spacing:.1em;
+ font-size:clamp(24px,2.5vw,40px);line-height:1;
+ background:linear-gradient(176deg,var(--pg-cream),#efe2cb 58%,var(--pg-gold));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .35s}
+.entry-card::after{content:'';flex:0 0 auto;width:clamp(26px,3vw,46px);height:1px;background:var(--pg-mid);
+ position:relative;opacity:.55;transition:width .45s cubic-bezier(.2,.7,.2,1),opacity .35s,background .35s}
+.entry-card:is(:hover,:focus-visible){background:linear-gradient(90deg,rgba(215,178,115,.09),transparent 72%)}
+.entry-card:is(:hover,:focus-visible)::before{color:var(--pg-light)}
+.entry-card:is(:hover,:focus-visible) .entry-card-title{transform:translateX(10px);filter:brightness(1.1)}
+.entry-card:is(:hover,:focus-visible)::after{width:clamp(44px,5vw,82px);opacity:1;background:var(--pg-light)}
+
+/* ── 화면 전환: 붉은 벨벳 → 금빛 솔기 ── */
+.stage-curtain__half{background:linear-gradient(180deg,#120a07 0%,#0a0504 46%,#070403 100%)!important;
+ border-bottom:0!important;box-shadow:inset 0 0 120px rgba(0,0,0,.75)!important}
+.stage-curtain__half:first-child{border-right:1px solid rgba(240,217,166,.55)!important;
+ box-shadow:inset 0 0 120px rgba(0,0,0,.75),6px 0 40px rgba(215,178,115,.14)!important}
+.stage-curtain__half:last-child{border-left:1px solid rgba(240,217,166,.3)!important;
+ box-shadow:inset 0 0 120px rgba(0,0,0,.75),-6px 0 40px rgba(215,178,115,.1)!important}
+
+/* ── 유니폼 액자 ── */
+#board .jersey,#board.single .uniform-group .jersey{
+ border:1px solid transparent!important;border-radius:0!important;
+ background:linear-gradient(180deg,rgba(38,26,17,.72),rgba(14,9,7,.9)) padding-box,
+  linear-gradient(165deg,rgba(240,217,166,.55),rgba(168,124,60,.16) 48%,rgba(240,217,166,.4)) border-box!important;
+ box-shadow:0 14px 30px rgba(0,0,0,.52),inset 0 0 44px rgba(0,0,0,.4)!important;
+ transition:box-shadow .4s,transform .4s cubic-bezier(.2,.7,.2,1)!important}
+#board .jersey::before,#board.single .uniform-group .jersey::before{
+ content:''!important;display:block!important;position:absolute;inset:6px;border:1px solid rgba(240,217,166,.2)!important;
+ background:none!important;mask:none!important;-webkit-mask:none!important;pointer-events:none;z-index:1}
+#board .jersey:hover{transform:translateY(-4px)!important;
+ box-shadow:0 20px 40px rgba(0,0,0,.6),0 0 26px rgba(215,178,115,.12),inset 0 0 44px rgba(0,0,0,.35)!important}
+#board .jersey img{position:relative;z-index:2}
+.row-label{font-family:var(--pg-serif)!important;font-weight:400!important;letter-spacing:.12em!important;
+ color:var(--pg-light)!important}
+
+/* ── 선수 팝업 ── */
+#player-dialog,#club-dialog{border-radius:0!important;border:1px solid var(--pg-hair)!important;
+ background:#0b0706!important;box-shadow:0 40px 120px rgba(0,0,0,.72)!important}
+#player-dialog::backdrop,#club-dialog::backdrop{background:rgba(6,3,2,.82);backdrop-filter:blur(8px)}
+#player-dialog .player-visual{position:relative;
+ background:radial-gradient(ellipse 58% 48% at 50% 30%,rgba(215,178,115,.17),transparent 68%),
+  linear-gradient(180deg,#171009 0%,#0d0806 56%,#080504 100%)}
+#player-dialog .player-visual::after{content:'';position:absolute;left:8%;right:8%;bottom:7%;height:14px;
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(215,178,115,.2),transparent 70%);pointer-events:none}
+#player-dialog #selected-uniform{position:relative;z-index:2;
+ filter:drop-shadow(0 22px 30px rgba(0,0,0,.6))}
+#player-dialog .player-visual h2{font-family:var(--pg-serif);font-weight:400;letter-spacing:.06em;
+ background:linear-gradient(176deg,var(--pg-cream),var(--pg-gold));-webkit-background-clip:text;
+ background-clip:text;color:transparent}
+#player-dialog .player-information{background:linear-gradient(180deg,#0e0907,#0a0605);
+ border-left:1px solid var(--pg-hair2)}
+#player-dialog .player-information h3{font-family:var(--pg-sans);font-weight:500;font-size:9.5px;
+ letter-spacing:.34em;text-transform:uppercase;color:var(--pg-mid)}
+#close-player,#close-club{border-radius:0;border:1px solid var(--pg-hair);background:transparent;
+ color:var(--pg-light);transition:background .3s,color .3s}
+#close-player:hover,#close-club:hover{background:rgba(215,178,115,.12)}
+
+/* ── 팝업 비주얼 · 툴바 · 플로팅 버튼 ── */
+#player-dialog .player-visual{border-radius:0!important;padding:26px 22px 22px!important;
+ background:radial-gradient(ellipse 60% 44% at 50% 26%,rgba(215,178,115,.18),transparent 66%),
+  linear-gradient(180deg,#191109 0%,#0e0806 58%,#080504 100%)!important}
+#player-dialog .player-visual::before{background:radial-gradient(ellipse 34% 52% at 50% 6%,
+  rgba(255,238,205,.2),rgba(215,178,115,.05) 46%,transparent 74%)!important;
+ filter:blur(16px)!important;opacity:1!important;transform:none!important;inset:0!important}
+#player-dialog .player-visual::after{background:
+  radial-gradient(ellipse 40% 7% at 50% 83%,rgba(215,178,115,.26),transparent 72%)!important;opacity:1!important}
+#player-dialog .player-visual>img{border-radius:0!important;
+ box-shadow:0 20px 34px rgba(0,0,0,.62)!important;outline:1px solid rgba(240,217,166,.22);outline-offset:6px}
+#player-dialog .player-visual h2{font-size:clamp(19px,1.7vw,24px)!important;letter-spacing:.02em!important;
+ color:var(--pg-cream)!important;-webkit-text-fill-color:var(--pg-cream)!important;margin:16px 0 2px!important}
+#player-dialog .player-information{padding-top:26px}
+#player-dialog #selected-skills{color:#cbbda9}
+
+.collection-toolbar{border-top:1px solid var(--pg-hair2)}
+.modes button,.view-modes button{border-radius:0!important;background:transparent!important;
+ border:1px solid var(--pg-hair)!important;color:#a3927e!important;
+ font-family:var(--pg-sans)!important;font-size:9px!important;font-weight:500!important;
+ letter-spacing:.26em!important;padding:10px 16px!important;transition:color .3s,background .3s,border-color .3s}
+.modes button:hover,.view-modes button:hover{color:var(--pg-light)!important;border-color:var(--pg-gold)!important}
+.modes button[aria-pressed=true],.view-modes button[aria-pressed=true]{
+ background:linear-gradient(180deg,var(--pg-light),var(--pg-gold))!important;border-color:var(--pg-gold)!important;
+ color:#140c06!important}
+a.back{border-radius:0!important;background:rgba(12,7,5,.9)!important;border:1px solid var(--pg-hair)!important;
+ color:var(--pg-light)!important;font-family:var(--pg-sans)!important;font-size:10px!important;
+ letter-spacing:.24em!important;backdrop-filter:blur(8px)}
+@media(max-width:860px){
+ header nav{gap:13px}
+ header nav a{font-size:8.5px;letter-spacing:.2em;white-space:nowrap}
+ header .brand{gap:9px;padding:12px 0}
+ header .brand .brand-sport{padding-left:9px;letter-spacing:.34em!important;text-indent:.34em}
+ body[data-view="home"] header{background:linear-gradient(180deg,rgba(9,5,4,.82),rgba(9,5,4,.3) 70%,transparent)}
+}
