@@ -258,14 +258,6 @@ a.back{border-radius:0!important;background:rgba(12,7,5,.9)!important;border:1px
  body[data-view="home"] header{background:linear-gradient(180deg,rgba(9,5,4,.82),rgba(9,5,4,.3) 70%,transparent)}
 }
 
-/* ── 전환 모션 ── */
-.hof-veil{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:0;
- background:radial-gradient(ellipse 70% 60% at 50% 50%,#0d0806 0%,#070403 70%,#050202 100%)}
-.hof-veil-line{position:absolute;left:0;right:0;height:1px;transform:scaleX(0);transform-origin:left center;
- background:linear-gradient(90deg,transparent,rgba(246,233,205,.9) 18%,rgba(246,233,205,.95) 82%,transparent);
- box-shadow:0 0 18px rgba(232,210,165,.55)}
-body.hof-entering main>section:not([hidden]){animation:hofRise .72s cubic-bezier(.2,.7,.2,1) both}
-@keyframes hofRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .stage-curtain{display:none!important}
 
 /* ── 트로피: 공은 ll 옆, 받침은 f 라인 위 ── */
@@ -319,3 +311,67 @@ body.hof-entering main>section:not([hidden]){animation:hofRise .72s cubic-bezier
  box-shadow:0 24px 40px rgba(0,0,0,.6)!important}
 #player-dialog .player-visual>div{position:relative;z-index:2}
 #player-dialog .player-visual h2{color:#f3e6ca!important;-webkit-text-fill-color:#f3e6ca!important}
+
+
+/* ── 전환: 크로스 디졸브 + 미세 스케일 ── */
+@keyframes hofVtOut{to{opacity:0;transform:scale(.988)}}
+@keyframes hofVtIn{from{opacity:0;transform:scale(1.014) translateY(12px)}}
+html.hof-vt::view-transition-old(root){animation:hofVtOut .36s cubic-bezier(.4,0,1,1) both}
+html.hof-vt::view-transition-new(root){animation:hofVtIn .62s cubic-bezier(.16,.84,.26,1) both}
+html.hof-vt::view-transition-group(root){animation-duration:.62s}
+body.hof-fade main{opacity:0;transform:scale(.99);transition:opacity .3s ease,transform .3s ease}
+body.hof-entering main>section:not([hidden]){animation:hofRise .68s cubic-bezier(.16,.84,.26,1) both}
+@keyframes hofRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ── 상단바: 페이지 톤에 녹아들게 ── */
+body:not([data-view="home"]) header{
+ background:linear-gradient(180deg,rgba(26,11,9,.94) 0%,rgba(22,9,8,.72) 62%,rgba(18,7,6,0) 100%)!important;
+ border-bottom:0!important;backdrop-filter:blur(12px) saturate(1.05)}
+body[data-view="home"] header{background:linear-gradient(180deg,rgba(20,8,7,.72),rgba(20,8,7,.18) 68%,transparent)!important}
+header nav a{color:#9c8b78}
+header nav a[aria-current="page"]{color:#efe2c8}
+header nav a[aria-current="page"]::after{background:linear-gradient(90deg,transparent,#c8a96f,transparent)}
+
+/* ── 툴바: 상단바 메뉴와 같은 언어 ── */
+.collection-toolbar{border-top:1px solid rgba(200,169,111,.12)}
+.collection-toolbar .modes{display:inline-flex;gap:clamp(16px,2.4vw,34px);padding:0;border:0;background:none;
+ backdrop-filter:none}
+.collection-toolbar .modes button,.view-modes button{position:relative;border:0!important;background:none!important;
+ border-radius:0!important;padding:9px 0!important;font-family:var(--pg-sans)!important;font-weight:500!important;
+ font-size:9.5px!important;letter-spacing:.3em!important;text-transform:uppercase;color:#9c8b78!important;
+ box-shadow:none!important;transition:color .3s}
+.collection-toolbar .modes button:hover{color:#efe2c8!important}
+.collection-toolbar .modes button[aria-pressed=true]{color:#efe2c8!important;background:none!important}
+.collection-toolbar .modes button[aria-pressed=true]::after{content:'';position:absolute;left:0;right:0;bottom:0;
+ height:1px;background:linear-gradient(90deg,transparent,#c8a96f,transparent)}
+
+/* ── 팝업: 유니폼과 이름 중앙 정렬 ── */
+#player-dialog .player-visual{display:grid!important;grid-template-rows:minmax(0,1fr) auto;justify-items:center!important;
+ align-items:center!important;text-align:center;gap:clamp(12px,2vh,22px)}
+#player-dialog .player-visual>img{grid-row:1;min-height:0;align-self:center!important;justify-self:center!important;
+ height:auto!important;max-height:100%!important;max-width:76%!important;margin:0!important;position:relative;
+ top:0!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
+#player-dialog .player-visual>div{grid-row:2;position:static!important;top:auto!important;margin:0!important;
+ width:100%;text-align:center;z-index:2}
+#player-dialog .player-visual h2{text-align:center;margin:0!important}
+
+/* ── 제목과 트로피 사이 간격 ── */
+@media(min-width:861px){.hof-trophy{transform:translate(-96%,-47%)}}
+@media(max-width:860px){
+ .hof-trophy{flex:0 0 30%;margin:11% 0 0 -1%;transform:translate(-14%,-26%)}
+ .hof-wm{max-height:42svh}
+ /* 배경 삼각형을 더 넓게 */
+ body[data-view="home"]{background-size:150% auto,cover!important;background-position:-16vw -10vw,center!important}
+ body:not([data-view="home"]){background-size:cover}
+}
+@media(max-width:600px){
+ #player-dialog .player-visual{grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr) auto!important;height:auto!important;min-height:44svh!important;
+  padding:24px 18px 18px!important;gap:14px!important}
+ #player-dialog .player-visual>img{grid-column:1!important;grid-row:1!important;width:auto!important;
+  height:auto!important;max-height:100%!important;max-width:60%!important;align-self:center!important;
+  justify-self:center!important}
+ #player-dialog .player-visual>div{grid-column:1!important;grid-row:2!important;align-self:end!important;
+  text-align:center!important}
+ #player-dialog .player-visual h2{font-size:19px!important}
+}
