@@ -100,7 +100,7 @@ body[data-view="home"] header{background:transparent}
 @media(max-width:860px){#home.entry-screen{align-content:start;padding-top:clamp(38px,6svh,60px)}}
 
 /* Marked placement: trophy beside the upper title; menu rows lower on the stage. */
-body:not([data-view="home"]){background-image:radial-gradient(ellipse 105% 110% at 28% 12%,#39100f 0%,#20090b 38%,#100607 72%,#080405 100%);background-size:cover}
+body:not([data-view="home"]){background-image:var(--hof-page-background);background-size:cover}
 @media(min-width:861px){
  .hof-trophy{transform:translate(-40%,-45%)}
  .entry-grid{transform:translateY(clamp(60px,13svh,145px))}
@@ -399,17 +399,6 @@ header nav a[aria-current="page"]::after{background:linear-gradient(90deg,transp
  .hof-wmwrap{width:min(100%, calc(42svh * 1.166))}
 }
 
-/* ── 전환: 저폴리 삼각형이 좌상단에서 우하단으로 차오르고, 다시 좌상단부터 걷힘 ── */
-.hof-tri{position:fixed;inset:0;z-index:96;pointer-events:none;display:none;overflow:hidden}
-.hof-tri.live{display:block}
-.hof-tri-bk{position:fixed;inset:0;z-index:95;pointer-events:none;background:#0a0504;opacity:0;display:none}
-.hof-tri-bk.live{display:block}
-.hof-tri polygon{transform-box:fill-box;transform-origin:center;transform:scale(.02);opacity:0;
- transition:transform var(--td,320ms) cubic-bezier(.2,.86,.32,1) var(--dl,0ms),
-            opacity calc(var(--td,320ms) * .62) linear var(--dl,0ms)}
-.hof-tri.fill polygon{transform:none;opacity:1}
-@media(prefers-reduced-motion:reduce){.hof-tri polygon{transition:none}}
-
 /* ── PLAY TO LEARN(시그니처) 모드에서도 같은 액자 ── */
 #board.single .jersey,#board.signature .jersey,#board.single.signature .jersey,
 #board.single .uniform-group .jersey,#board.single.signature .uniform-group .jersey{
@@ -424,3 +413,10 @@ header nav a[aria-current="page"]::after{background:linear-gradient(90deg,transp
  content:''!important;display:block!important;position:absolute;inset:0!important;border:0!important;
  background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.055) 42%,transparent 52%)!important;
  mask:none!important;-webkit-mask:none!important;pointer-events:none;z-index:1}
+
+/* Use the exact same background for the cover and every destination page. */
+:root{--hof-page-background:radial-gradient(ellipse 105% 110% at 28% 12%,#39100f 0%,#20090b 38%,#100607 72%,#080405 100%)}
+.hof-page-cover{position:fixed;inset:0;z-index:1000;pointer-events:auto;background-color:#080405;background-image:var(--hof-page-background);background-size:cover;background-position:left top;clip-path:inset(0 0 100% 0);will-change:clip-path}
+.hof-page-cover[hidden]{display:none}
+body.hof-covering{overflow:hidden}
+body.hof-arriving>header,body.hof-arriving>main,body.hof-arriving>a.back{opacity:0}
