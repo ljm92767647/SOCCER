@@ -4,7 +4,7 @@
     var home=document.getElementById('home');
     var t=document.getElementById('home-title');
     if(!home||!t||home.querySelector('.hof-hero'))return;
-    t.innerHTML='<img class="hof-wm" src="assets/hof-wordmark.png" alt="Hall of Fame">'+
+    t.innerHTML='<img class="hof-wm" src="assets/hof-wordmark-vector.svg" alt="Hall of Fame">'+
                 '<small class="home-sport">SOCCER</small>';
     var hero=document.createElement('div'); hero.className='hof-hero';
     home.insertBefore(hero,t);

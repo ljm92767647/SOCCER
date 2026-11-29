@@ -98,3 +98,11 @@ body[data-view="home"] header{background:transparent}
 @media(max-height:560px) and (min-width:861px){.hof-wm{max-height:70svh}.entry-card{padding:24px 0}}
 
 @media(max-width:860px){#home.entry-screen{align-content:start;padding-top:clamp(38px,6svh,60px)}}
+
+/* Marked placement: trophy beside the upper title; menu rows lower on the stage. */
+body:not([data-view="home"]){background-image:radial-gradient(ellipse 105% 110% at 28% 12%,#39100f 0%,#20090b 38%,#100607 72%,#080405 100%);background-size:cover}
+@media(min-width:861px){
+ .hof-trophy{transform:translate(-40%,-45%)}
+ .entry-grid{transform:translateY(clamp(60px,13svh,145px))}
+}
+@media(max-width:860px){.hof-trophy{transform:translateY(-14%)}}
