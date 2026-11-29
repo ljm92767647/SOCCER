@@ -106,3 +106,7 @@ body:not([data-view="home"]){background-image:radial-gradient(ellipse 105% 110% 
  .entry-grid{transform:translateY(clamp(60px,13svh,145px))}
 }
 @media(max-width:860px){.hof-trophy{transform:translateY(-14%)}}
+
+/* Keep the reference facets tucked into the upper-left corner. */
+body[data-view="home"]{background-size:88% auto,cover;background-position:-5vw -2.8vw,center}
+@media(max-width:860px){body[data-view="home"]{background-size:88% auto,cover;background-position:-6vw -3vw,center}}
