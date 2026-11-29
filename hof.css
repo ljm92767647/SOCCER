@@ -5,23 +5,11 @@
  --hf-serif:'DM Serif Display',Georgia,serif;
  --hf-sans:'DM Sans','S-Core Dream',sans-serif;
 }
-html,body{background:#080302}
-body{background-image:url('assets/hof-bg.svg');background-size:cover;
- background-position:center top;background-repeat:no-repeat;background-attachment:fixed}
+html,body{background:#080405}
+body{background-color:#080405;background-image:url('assets/hof-reference-bg.svg'),radial-gradient(ellipse 95% 90% at 30% 0%,#35100c,#0c0506 75%,#080405);background-size:100% auto,cover;background-position:left top,center;background-repeat:no-repeat;background-attachment:fixed}
 body::before{display:none!important}
-main,header{position:relative;z-index:1}
 .club-page,#uniforms,#abilities,.collection-page{background:transparent!important}
-
-/* 상단바 */
-body[data-view="home"] header{background:linear-gradient(180deg,rgba(8,3,2,.78) 0%,rgba(8,3,2,.42) 58%,transparent 100%)}
-body[data-view="home"] header .brand{text-shadow:0 2px 10px rgba(0,0,0,.8)}
-body[data-view="home"] header nav a{color:#e7d6c4;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-body:not([data-view="home"]) header{background:linear-gradient(180deg,rgba(10,4,3,.94),rgba(10,4,3,.72));
- border-bottom:1px solid var(--hf-line2);backdrop-filter:blur(10px)}
-.brand{font-family:var(--hf-serif);color:var(--hf-cream)}
-.brand .brand-sport{color:var(--hf-gold2)}
-body:not([data-view="home"]) header nav a{color:#cab4a3}
-body:not([data-view="home"]) header nav a:hover{color:var(--hf-gold)}
+body[data-view="home"] header{background:transparent}
 
 /* ───── 시작 화면 ───── */
 #home.entry-screen{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,1.04fr);
@@ -82,3 +70,31 @@ body:not([data-view="home"]) header nav a:hover{color:var(--hf-gold)}
  .entry-card::before{width:34px;font-size:9px;letter-spacing:.28em}
  .entry-card-title{font-size:clamp(21px,6.2vw,27px);letter-spacing:.11em}
 }
+
+/* Keep the reference title, trophy and menu together across viewport sizes. */
+#home.entry-screen{grid-template-columns:minmax(0,1.65fr) minmax(280px,.9fr);align-items:center;height:auto;min-height:calc(100svh - var(--hf-head,68px));max-height:none;gap:clamp(20px,3vw,58px);padding:28px 4vw 44px}
+.hof-hero{align-self:center;align-items:center;gap:0}
+.hof-hero::before{display:none}
+#home-title{flex:1 1 78%}
+.hof-wm{max-width:none;width:100%;max-height:72svh;object-position:left center}
+#home-title .home-sport{font-size:clamp(12px,1.1vw,17px);letter-spacing:.4em}
+#home-title .home-sport::before{display:none}
+.hof-trophy{flex:0 0 23%;align-self:center;margin:14% 0 0 -2%;min-width:0}
+.hof-trophy img{width:100%;height:auto;max-height:36svh;object-fit:contain}
+.entry-grid{align-self:center;justify-content:center;padding:0;gap:0;width:100%}
+.entry-card{min-height:0;padding:clamp(25px,4.4vh,43px) 0;box-shadow:none}
+@media(max-width:860px){
+ #home.entry-screen{grid-template-columns:1fr;align-content:center;gap:clamp(30px,5svh,52px);min-height:calc(100svh - var(--hf-head,56px));padding:18px 6vw 30px;overflow:visible}
+ .hof-hero{width:100%;align-self:center;max-width:600px;justify-self:center}
+ #home-title{flex:1 1 76%}
+ .hof-wm{max-height:45svh;width:100%;object-position:left center}
+ .hof-trophy{flex:0 0 25%;margin:15% 0 0 -1%}
+ .hof-trophy img{max-height:27svh;width:100%;height:auto}
+ #home-title .home-sport{font-size:12px;margin-top:10px}
+ .entry-grid{max-width:600px;justify-self:center;gap:0}
+ .entry-card{padding:22px 0;min-height:0}
+ .entry-card-title{font-size:25px}
+}
+@media(max-height:560px) and (min-width:861px){.hof-wm{max-height:70svh}.entry-card{padding:24px 0}}
+
+@media(max-width:860px){#home.entry-screen{align-content:start;padding-top:clamp(38px,6svh,60px)}}
