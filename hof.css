@@ -1,93 +1,82 @@
 /* ───── HALL OF FAME · 삼각 패싯 배경 + 트로피 시작 화면 ───── */
 :root{
- --hf-cream:#fff4df; --hf-gold:#f0c877; --hf-gold2:#c9873a; --hf-amber:#e08a22;
- --hf-line:rgba(240,200,119,.3); --hf-dim:#b59a86;
+ --hf-cream:#fff4df; --hf-gold:#f0c877; --hf-gold2:#c9873a;
+ --hf-line:rgba(240,200,119,.34); --hf-line2:rgba(240,200,119,.16);
  --hf-serif:'DM Serif Display',Georgia,serif;
  --hf-sans:'DM Sans','S-Core Dream',sans-serif;
 }
-html,body{background:#090302}
+html,body{background:#080302}
 body{background-image:url('assets/hof-bg.svg');background-size:cover;
  background-position:center top;background-repeat:no-repeat;background-attachment:fixed}
 body::before{display:none!important}
-body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
- background:radial-gradient(ellipse 60% 48% at 26% 54%,rgba(0,0,0,.42),transparent 72%)}
 main,header{position:relative;z-index:1}
 .club-page,#uniforms,#abilities,.collection-page{background:transparent!important}
 
 /* 상단바 */
-body:not([data-view="home"]) header{background:linear-gradient(180deg,rgba(12,5,4,.92),rgba(12,5,4,.72));
- border-bottom:1px solid rgba(240,200,119,.14);backdrop-filter:blur(10px)}
+body[data-view="home"] header{background:linear-gradient(180deg,rgba(8,3,2,.78) 0%,rgba(8,3,2,.42) 58%,transparent 100%)}
+body[data-view="home"] header .brand{text-shadow:0 2px 10px rgba(0,0,0,.8)}
+body[data-view="home"] header nav a{color:#e7d6c4;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+body:not([data-view="home"]) header{background:linear-gradient(180deg,rgba(10,4,3,.94),rgba(10,4,3,.72));
+ border-bottom:1px solid var(--hf-line2);backdrop-filter:blur(10px)}
 .brand{font-family:var(--hf-serif);color:var(--hf-cream)}
 .brand .brand-sport{color:var(--hf-gold2)}
-body:not([data-view="home"]) header nav a{color:#c9b5a4}
+body:not([data-view="home"]) header nav a{color:#cab4a3}
 body:not([data-view="home"]) header nav a:hover{color:var(--hf-gold)}
 
 /* ───── 시작 화면 ───── */
-#home.entry-screen{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);
- align-items:center;gap:clamp(20px,3.4vw,62px);
- padding:var(--header-height,64px) clamp(22px,4.6vw,78px) clamp(26px,5vh,56px);
+#home.entry-screen{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(300px,1fr);
+ align-items:center;gap:clamp(20px,3vw,56px);
+ padding:var(--header-height,64px) clamp(22px,3.6vw,58px) clamp(20px,3.6vh,44px);
  height:100svh;max-height:100svh;overflow:hidden}
 
 .hof-hero{position:relative;display:flex;align-items:center;justify-content:flex-start;
- gap:clamp(6px,1.4vw,26px)}
-.hof-swoosh{position:absolute;left:-4%;top:50%;transform:translateY(-50%);
- width:min(108%,640px);height:auto;color:rgba(255,236,206,.28);pointer-events:none}
-#home-title{position:relative;z-index:2;display:grid;justify-items:start;gap:0;margin:0;
- font-family:var(--hf-serif);font-weight:400;line-height:.86;text-shadow:0 2px 24px rgba(0,0,0,.55)}
-#home-title .w{display:block;
- background:linear-gradient(176deg,#fff8ec 6%,#ffe6b8 42%,#edb55e 78%,#c98a39 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent}
-#home-title .w1{font-size:clamp(62px,9vw,142px);letter-spacing:-.012em}
-#home-title .w2{font-size:clamp(30px,4.3vw,68px);margin:-.06em 0 -.04em .52em;font-style:italic}
-#home-title .w3{font-size:clamp(62px,9vw,142px);letter-spacing:-.012em}
-#home-title .home-sport{display:block;margin-top:clamp(12px,1.8vh,22px);
- font-family:var(--hf-sans);font-weight:500;font-size:clamp(9px,.78vw,11px);
- letter-spacing:.58em;text-indent:.58em;color:var(--hf-gold);-webkit-text-fill-color:currentColor}
+ gap:clamp(4px,1vw,22px);min-width:0}
+.hof-hero::before{content:'';position:absolute;left:-14%;top:-18%;width:118%;height:136%;
+ background:radial-gradient(ellipse 50% 46% at 44% 50%,rgba(10,4,3,.62),rgba(10,4,3,.26) 56%,transparent 76%);
+ pointer-events:none}
+#home-title{position:relative;z-index:2;display:block;margin:0;flex:1 1 auto;min-width:0;text-align:left}
+.hof-wm{display:block;width:100%;max-width:min(48vw,760px);height:auto;
+ max-height:calc(100svh - var(--header-height,64px) - 130px);object-fit:contain;object-position:left center;
+ filter:drop-shadow(0 10px 30px rgba(0,0,0,.55))}
+#home-title .home-sport{display:block;margin:clamp(4px,.8vh,12px) 0 0 clamp(6px,.8vw,14px);
+ font-family:var(--hf-sans);font-weight:500;font-size:clamp(9px,.8vw,12px);
+ letter-spacing:.6em;text-indent:.6em;color:var(--hf-gold)}
 .hof-trophy{position:relative;z-index:2;flex:0 0 auto}
-.hof-trophy img{display:block;height:clamp(190px,33vh,330px);width:auto;
- filter:drop-shadow(0 26px 40px rgba(0,0,0,.62)) drop-shadow(0 0 40px rgba(224,138,34,.22))}
+.hof-trophy img{display:block;height:clamp(150px,27vh,268px);width:auto;
+ filter:drop-shadow(0 22px 34px rgba(0,0,0,.66)) drop-shadow(0 0 34px rgba(214,120,34,.2))}
 
-/* 카드 3개 */
-.entry-grid{display:flex;flex-direction:column;gap:clamp(10px,1.5vh,18px);width:100%;max-width:520px;
- justify-self:end}
+/* ───── 분류 3줄 (버튼이 아니라 선으로 나뉜 줄) ───── */
+.entry-grid{display:flex;flex-direction:column;gap:0;width:100%;max-width:520px;justify-self:end;
+ border-top:1px solid var(--hf-line)}
 .entry-card{position:relative;display:flex;align-items:center;justify-content:space-between;
- min-height:clamp(76px,11.4vh,112px);padding:0 clamp(20px,1.9vw,32px);border-radius:0;overflow:hidden}
-.entry-glass{position:absolute;inset:0;border:1px solid transparent;border-radius:0;
- background:linear-gradient(104deg,rgba(46,17,9,.82),rgba(16,7,5,.9)) padding-box,
-  linear-gradient(104deg,rgba(240,200,119,.52),rgba(201,135,58,.18) 52%,rgba(240,200,119,.42)) border-box;
- box-shadow:0 14px 34px rgba(0,0,0,.5);transition:background .4s,box-shadow .4s}
-.entry-glint{position:absolute;inset:0;
- background:linear-gradient(104deg,transparent 36%,rgba(255,225,170,.1) 46%,transparent 56%);opacity:.9}
-.entry-card-title{position:relative;z-index:2;font-family:var(--hf-serif);font-weight:400;
- font-size:clamp(20px,1.9vw,29px);letter-spacing:.16em;color:var(--hf-cream)}
-.entry-card::after{content:'→';position:relative;z-index:2;font-family:var(--hf-sans);font-size:17px;
- color:var(--hf-gold);opacity:.6;transition:transform .4s,opacity .4s}
-.entry-card::before{content:'01';position:absolute;left:clamp(20px,1.9vw,32px);top:clamp(12px,1.5vh,16px);
- z-index:2;font-family:var(--hf-sans);font-weight:500;font-size:9px;letter-spacing:.34em;color:var(--hf-gold2)}
+ gap:14px;padding:clamp(18px,3.1vh,34px) clamp(4px,.6vw,10px) clamp(18px,3.1vh,34px) 0;
+ border-bottom:1px solid var(--hf-line);background:none;border-radius:0;overflow:visible}
+.entry-glass,.entry-glint{display:none}
+.entry-card::before{content:'01';flex:0 0 auto;font-family:var(--hf-sans);font-weight:500;
+ font-size:10px;letter-spacing:.34em;color:var(--hf-gold2);width:46px}
 .entry-card:nth-child(2)::before{content:'02'}
 .entry-card:nth-child(3)::before{content:'03'}
-.entry-card:is(:hover,:focus-visible) .entry-glass{
- background:linear-gradient(104deg,rgba(74,27,12,.9),rgba(24,10,6,.92)) padding-box,
-  linear-gradient(104deg,rgba(255,219,150,.8),rgba(224,138,34,.3) 52%,rgba(255,219,150,.7)) border-box;
- box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 26px rgba(224,138,34,.14)}
-.entry-card:is(:hover,:focus-visible)::after{transform:translateX(5px);opacity:1}
+.entry-card-title{flex:1 1 auto;text-align:left;font-family:var(--hf-serif);font-weight:400;
+ font-size:clamp(23px,2.3vw,36px);letter-spacing:.14em;color:var(--hf-cream);line-height:1;
+ transition:color .3s,transform .4s}
+.entry-card::after{content:'→';flex:0 0 auto;font-family:var(--hf-sans);font-size:18px;
+ color:var(--hf-gold);opacity:.5;transition:transform .4s,opacity .3s}
+.entry-card:is(:hover,:focus-visible) .entry-card-title{color:var(--hf-gold);transform:translateX(6px)}
+.entry-card:is(:hover,:focus-visible)::after{transform:translateX(7px);opacity:1}
 
-/* ───── 모바일: 제목+트로피 한 줄, 아래 카드 3개 ───── */
+/* ───── 모바일 ───── */
 @media(max-width:860px){
- #home.entry-screen{grid-template-columns:1fr;align-content:center;justify-items:stretch;
-  gap:clamp(20px,4vh,40px);padding:calc(var(--header-height,56px) + 10px) 18px 26px}
- .hof-hero{justify-content:space-between;gap:10px}
- .hof-swoosh{width:124%;left:-14%;color:rgba(255,236,206,.2)}
- #home-title .w1,#home-title .w3{font-size:clamp(44px,13.4vw,66px)}
- #home-title .w2{font-size:clamp(22px,6.6vw,34px)}
- #home-title .home-sport{font-size:8.5px;letter-spacing:.44em;text-indent:.44em;margin-top:10px}
- .hof-trophy img{height:clamp(130px,23vh,186px)}
- .entry-grid{max-width:none;justify-self:stretch;gap:10px}
- .entry-card{min-height:clamp(62px,9vh,78px);padding:0 18px}
- .entry-card-title{font-size:19px;letter-spacing:.13em}
- .entry-card::before{left:18px;top:9px;font-size:8px}
-}
-@media(max-width:420px){
- .hof-trophy img{height:120px}
- #home-title .w1,#home-title .w3{font-size:clamp(40px,12.6vw,54px)}
+ #home.entry-screen{grid-template-columns:1fr;align-content:center;gap:clamp(18px,3.4vh,34px);
+  padding:calc(var(--header-height,56px) + 8px) 16px 20px}
+ .hof-hero{gap:6px;align-items:center}
+ .hof-hero::before{left:-18%;width:136%}
+ .hof-wm{max-width:none;max-height:38svh}
+ #home-title{flex:1 1 66%}
+ #home-title .home-sport{font-size:8.5px;letter-spacing:.46em;text-indent:.46em;margin-top:8px}
+ .hof-trophy{flex:0 0 28%}
+ .hof-trophy img{height:auto;width:100%;max-height:30svh}
+ .entry-grid{max-width:none;justify-self:stretch}
+ .entry-card{padding:clamp(14px,2.4vh,22px) 2px}
+ .entry-card::before{width:34px;font-size:9px;letter-spacing:.28em}
+ .entry-card-title{font-size:clamp(21px,6.2vw,27px);letter-spacing:.11em}
 }

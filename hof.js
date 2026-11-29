@@ -1,22 +1,12 @@
-/* 시작 화면 구조: 제목 + 트로피 + 카드 3개 */
+/* 시작 화면: 워드마크 + 트로피 + 분류 3줄 */
 (function(){
   function build(){
     var home=document.getElementById('home');
     var t=document.getElementById('home-title');
     if(!home||!t||home.querySelector('.hof-hero'))return;
-    var sport=t.querySelector('.home-sport');
-    t.innerHTML='';
-    ['Hall','of','Fame'].forEach(function(w,i){
-      var s=document.createElement('span'); s.className='w w'+(i+1); s.textContent=w; t.appendChild(s);
-    });
-    if(sport) t.appendChild(sport);
+    t.innerHTML='<img class="hof-wm" src="assets/hof-wordmark.png" alt="Hall of Fame">'+
+                '<small class="home-sport">SOCCER</small>';
     var hero=document.createElement('div'); hero.className='hof-hero';
-    hero.innerHTML='<svg class="hof-swoosh" viewBox="0 0 600 460" aria-hidden="true">'+
-      '<circle cx="196" cy="146" r="128" fill="none" stroke="currentColor" stroke-width="2"'+
-      ' stroke-linecap="round" stroke-dasharray="596 208" stroke-dashoffset="128"/>'+
-      '<circle cx="352" cy="330" r="116" fill="none" stroke="currentColor" stroke-width="2"'+
-      ' stroke-linecap="round" stroke-dasharray="508 221" stroke-dashoffset="330"/>'+
-      '</svg>';
     home.insertBefore(hero,t);
     hero.appendChild(t);
     var art=document.createElement('div'); art.className='hof-trophy';
