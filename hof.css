@@ -458,3 +458,6 @@ body.hof-arriving>header,body.hof-arriving>main,body.hof-arriving>a.back{opacity
 
 /* Quiet the trophy highlights while retaining the gold material. */
 .hof-trophy{filter:brightness(.82) saturate(.8) contrast(.96)}
+
+/* Keep the corrected warm gold asset colors, including the green base. */
+.hof-trophy{filter:none}
