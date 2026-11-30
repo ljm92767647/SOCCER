@@ -455,3 +455,6 @@ body.hof-arriving>header,body.hof-arriving>main,body.hof-arriving>a.back{opacity
 
 /* Move the complete title/trophy composition, preserving its internal spacing. */
 @media(min-width:861px){#home .hof-hero{transform:translateX(max(0px,calc(clamp(0px,calc(100vw - 1100px),14vw) - 90px)))}}
+
+/* Quiet the trophy highlights while retaining the gold material. */
+.hof-trophy{filter:brightness(.82) saturate(.8) contrast(.96)}
