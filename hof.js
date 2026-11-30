@@ -5,7 +5,7 @@
     var t=document.getElementById('home-title');
     if(!home||!t||home.querySelector('.hof-hero'))return;
     t.innerHTML='<span class="hof-wmwrap">'+
-                  '<svg class="hof-wm" viewBox="0 0 836 717" role="img" aria-label="Hall of Fame"><image href="assets/hof-wordmark-restored.png?v=g3" x="-85.27" y="-11.59" width="1023.27" height="741.62" preserveAspectRatio="none"/></svg>'+
+                  '<svg class="hof-wm" viewBox="0 0 836 717" role="img" aria-label="Hall of Fame"><image href="assets/hof-wordmark-restored.png?v=g4" x="-85.27" y="-11.59" width="1023.27" height="741.62" preserveAspectRatio="none"/></svg>'+
                   '<span class="hof-trophy"><svg class="hof-trophy-art" viewBox="43 147 893 1339" width="893" height="1339" aria-hidden="true"><image href="assets/world-cup-trophy-cutout.png?v=g3" width="971" height="1620"/></svg></span>'+
                 '</span>'+
                 '<small class="home-sport">SOCCER</small>';
