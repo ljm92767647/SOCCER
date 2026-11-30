@@ -464,3 +464,5 @@ body.hof-arriving>header,body.hof-arriving>main,body.hof-arriving>a.back{opacity
 
 /* Original-photo golden boot: 75% visible height, preserved title gap and baseline. */
 .hof-trophy{left:75.96%!important;top:27.66%!important;height:35.36%!important}
+
+@media(max-width:860px){.hof-trophy{top:29.55%!important;height:33.47%!important}}
