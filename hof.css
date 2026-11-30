@@ -469,4 +469,4 @@ body.hof-arriving>header,body.hof-arriving>main,body.hof-arriving>a.back{opacity
 
 /* Inset the boot into the wordmark flourish; keep both tall silhouettes clear. */
 .hof-trophy{left:67.7%!important}
-@media(max-width:860px){.hof-trophy{left:61.5%!important}}
+@media(max-width:860px){.hof-trophy{left:64%!important}}
