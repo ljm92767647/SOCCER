@@ -461,3 +461,6 @@ body.hof-arriving>header,body.hof-arriving>main,body.hof-arriving>a.back{opacity
 
 /* Keep the corrected warm gold asset colors, including the green base. */
 .hof-trophy{filter:none}
+
+/* Two-thirds trophy height, same visible bottom edge and horizontal centre. */
+.hof-trophy{top:30.7%!important;height:33%!important}

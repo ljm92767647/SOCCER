@@ -6,7 +6,7 @@
     if(!home||!t||home.querySelector('.hof-hero'))return;
     t.innerHTML='<span class="hof-wmwrap">'+
                   '<svg class="hof-wm" viewBox="0 0 836 717" role="img" aria-label="Hall of Fame"><image href="assets/hof-wordmark-restored.png?v=g5" x="-85.27" y="-11.59" width="1023.27" height="741.62" preserveAspectRatio="none"/></svg>'+
-                  '<span class="hof-trophy"><svg class="hof-trophy-art" viewBox="43 147 893 1339" width="893" height="1339" aria-hidden="true"><image href="assets/world-cup-body-gold.png" width="971" height="1620"/></svg></span>'+
+                  '<span class="hof-trophy"><svg class="hof-trophy-art" viewBox="252 0 1024 1024" width="1024" height="1024" aria-hidden="true"><image href="assets/ballon-gold-short.png" width="1536" height="1024"/></svg></span>'+
                 '</span>'+
                 '<small class="home-sport">SOCCER</small>';
     var hero=document.createElement('div'); hero.className='hof-hero';
@@ -62,12 +62,22 @@
         // Keep the background still; only the newly opened content fades in.
         await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});
         if(interrupted)return;
+        var destinationSection=document.querySelector(destination);
+        var selector=destination==='#clubs'?'.team-toolbar,.club-group':
+          destination==='#uniforms'?'.collection-toolbar,.uniform-group':':scope > *';
+        var targets=[document.querySelector('header')].concat(
+          destinationSection?Array.from(destinationSection.querySelectorAll(selector)):[]);
+        if(destination==='#uniforms')targets.push(document.querySelector('#notes'));
+        targets.push(document.querySelector('a.back'));
+        targets=targets.filter(function(target){return target&&target.getClientRects().length;});
+        var entrances=targets.map(function(target,index){
+          return animate(target,[{opacity:0,transform:'translateY(-16px)'},{opacity:1,transform:'translateY(0)'}],
+            {duration:520,delay:index*140,easing:'cubic-bezier(.2,.7,.2,1)'});
+        });
+        // Delayed effects already hide each item before the background is uncovered.
+        document.body.classList.remove('hof-arriving','hof-covering');
         cover.hidden=true;
-        var targets=[document.querySelector('header'),document.querySelector('main'),document.querySelector('a.back')].filter(Boolean);
-        await Promise.all(targets.map(function(target){
-          return animate(target,[{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'translateY(0)'}],
-            {duration:480,easing:'cubic-bezier(.2,.7,.2,1)'});
-        }));
+        await Promise.all(entrances);
         var section=document.querySelector(destination);
         if(section){section.setAttribute('tabindex','-1');section.focus({preventScroll:true});}
       }catch(error){
