@@ -475,3 +475,8 @@ body.hof-arriving>header,body.hof-arriving>main,body.hof-arriving>a.back{opacity
 @media(max-width:860px){
  :is(#close-player,#close-club,#close-team){border-color:transparent!important;outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
 }
+
+/* Desktop close glyphs centered independently of default button padding. */
+@media(min-width:861px){
+ #close-player,#close-club{display:grid;place-items:center;padding:0!important;box-sizing:border-box;font-family:Arial,sans-serif;line-height:1}
+}
