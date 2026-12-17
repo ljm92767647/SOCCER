@@ -22,7 +22,7 @@
       #sky #cup{mask:none;background-size:0 0}
       #cup .photo{position:absolute;inset:0;background-image:inherit;background-size:100% 100%;background-repeat:no-repeat}
       #cup .ball-photo{mask-image:radial-gradient(ellipse 37% 41% at 50% 0%,black 86%,transparent 100%)}
-      #cup .stone-photo{mask-image:radial-gradient(ellipse 40% 35% at 50% 105%,black 83%,transparent 100%)}
+      #cup .stone-photo{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201672%20940%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2210%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20filter%3D%22url(%23b)%22%20d%3D%22M258%20965%20Q280%20916%20337%20900%20L406%20867%20430%20837%20483%20824%20535%20810%20580%20771%20608%20745%20662%20735%20704%20708%20753%20701%20Q850%20657%20973%20706%20L1041%20746%201083%20755%201135%20804%201160%20841%201230%20844%201340%20891%201410%20921%201440%20975Z%22%2F%3E%3C%2Fsvg%3E");mask-size:100% 100%}
       @media(max-width:860px), (max-height:500px) and (pointer:coarse){
         #cup .ball-photo{transform:translateY(-2.5%)}
         #cup .stone-photo{transform:translateY(2.5%)}
@@ -84,13 +84,14 @@
     var grid=document.querySelector('.entry-grid');
     if(!grid||grid.dataset.hofMotion)return;
     grid.dataset.hofMotion='1';
-    var reduce=matchMedia('(prefers-reduced-motion: reduce)'), busy=false;
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)'), busy=false, pending=null, finishEntry=null;
 
-    grid.addEventListener('click',async function(e){
-      var link=e.target.closest('.entry-card');
+    document.addEventListener('click',async function(e){
+      var link=e.target.closest('.entry-card,header a[href^="#"]');
       if(!link||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault(); e.stopImmediatePropagation();
-      if(busy)return;
+      if(busy){pending=link;if(finishEntry)finishEntry();return;}
+      if(link.hash==='#'+document.body.dataset.view){window.scrollTo(0,0);return;}
       var previousHash=location.hash, destination=link.hash;
       function go(){
         history.pushState(null,'',destination);
@@ -111,11 +112,13 @@
       window.addEventListener('popstate',cancel);
       document.body.classList.add('hof-covering');
       try{
-        await Promise.all([document.querySelector('#cup'),document.querySelector('#home')].map(function(el){
+        var outgoing=document.body.dataset.view==='home'?['#cup','#home']:['header','main','a.back'];
+        await Promise.all(outgoing.map(s=>document.querySelector(s)).filter(el=>el&&el.getClientRects().length).map(function(el){
           return animate(el,[{opacity:1},{opacity:0}],{duration:el.id==='cup'?740:390,easing:'ease-in-out'});
         }));
         if(interrupted||location.hash!==previousHash)return;
         document.body.classList.add('hof-arriving');
+        effects.splice(0).forEach(effect=>effect.cancel());
         committing=true; go(); committing=false;
         // Keep the background still; only the newly opened content fades in.
         await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});
@@ -128,13 +131,17 @@
         if(destination==='#uniforms')targets.push(document.querySelector('#notes'));
         targets.push(document.querySelector('a.back'));
         targets=targets.filter(function(target){return target&&target.getClientRects().length;});
+        if(destination==='#home')targets=[document.querySelector('#cup'),document.querySelector('#home-title'),...grid.querySelectorAll('.entry-card')];
         var entrances=targets.map(function(target,index){
+          if(target.id==='cup')return animate(target,[{opacity:0},{opacity:1}],{duration:740,easing:'ease-in-out'});
           return animate(target,[{opacity:0,transform:'translateY(-16px)'},{opacity:1,transform:'translateY(0)'}],
             {duration:520,delay:index*165,easing:'cubic-bezier(.2,.7,.2,1)'});
         });
         // Delayed effects already hide each item before the background is uncovered.
         document.body.classList.remove('hof-arriving','hof-covering');
         
+        finishEntry=()=>effects.forEach(effect=>effect.finish());
+        if(pending)finishEntry();
         await Promise.all(entrances);
         var section=document.querySelector(destination);
         if(section){section.setAttribute('tabindex','-1');section.focus({preventScroll:true});}
@@ -146,7 +153,8 @@
         effects.forEach(function(effect){effect.cancel();});
         window.removeEventListener('hashchange',cancel);
         window.removeEventListener('popstate',cancel);
-        busy=false;
+        finishEntry=null;busy=false;
+        if(pending){const next=pending;pending=null;if(!interrupted)next.click();}
       }
     },true);
   }
