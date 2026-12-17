@@ -4,10 +4,20 @@
     var home=document.getElementById('home');
     var t=document.getElementById('home-title');
     if(!home||!t||home.querySelector('.hof-hero'))return;
-    t.innerHTML='<svg class="lettering" role="img" aria-label="Hall of Fame" viewBox="0 0 704 262"><defs><linearGradient id="amber" x2=".2" y2="1"><stop stop-color="#ffe7b4"/><stop offset=".75" stop-color="#ffc080"/><stop offset="1" stop-color="#be804b"/></linearGradient></defs><path fill="none" stroke="url(#amber)" stroke-width="8" d="M10 6V114M10 60H94M94 6V114 M111 114L160 8L209 114M125 83H195 M229 6V110H295 M313 6V110H379 M404 60a52 52 0 1 0 104 0a52 52 0 1 0-104 0 M528 114V10H594M528 60H584 " transform="translate(3 0) scale(.94 1)"/><path fill="none" stroke="#ffc080" stroke-width="8" d="M138 256V152H206M138 202H198 M202 256L251 150L300 256M216 225H286 M320 256V154L369 221L418 154V256 M512 152H441V252H512M441 202H505" transform="translate(218 0) scale(.94 1)"/></svg>';
+    t.innerHTML='<svg class="lettering" role="img" aria-label="Hall of Fame" viewBox="0 0 704 262"><defs><linearGradient id="amber" x2=".2" y2="1"><stop stop-color="#ffe7b4"/><stop offset=".75" stop-color="#ffc080"/><stop offset="1" stop-color="#be804b"/></linearGradient></defs><path fill="none" stroke="url(#amber)" stroke-width="8" d="M10 6V114M10 60H94M94 6V114 M111 114L160 8L209 114M125 83H195 M229 6V110H295 M313 6V110H379 M425 60a52 52 0 1 0 104 0a52 52 0 1 0-104 0 M549 114V10H615M549 60H605 " transform="translate(3 0) scale(.94 1)"/><path fill="none" stroke="#ffc080" stroke-width="8" d="M138 256V152H206M138 202H198 M202 256L251 150L300 256M216 225H286 M320 256V154L369 221L418 154V256 M512 152H441V252H512M441 202H505" transform="translate(218 0) scale(.94 1)"/></svg>';
     const sky=document.getElementById('sky'), cup=document.getElementById('cup');
     const style=document.createElement('style');
     style.textContent=`
+      #home .entry-grid .entry-card:is(:hover,:focus-visible){background:transparent!important;box-shadow:none!important}
+      @media(hover:hover) and (min-width:861px){
+        #home .entry-card:hover .entry-card-title{transform:translateX(10px) scale(1.045);transform-origin:left center}
+      }
+      :root{--panel-blue:#021523e6;--panel-gold:#d9b575}
+      body #club-dialog,body #player-dialog,body #abilities .ability-table{
+        background:var(--panel-blue)!important;border:1px solid var(--panel-gold)!important;box-sizing:border-box;backdrop-filter:blur(12px)}
+      body #player-dialog .player-panel,body #player-dialog .player-information,body #abilities .ability-table :is(.table-scroll,table,thead,tbody,tr,th,td){background:transparent!important}
+      body #player-dialog .player-visual{background:#021523!important;box-shadow:inset 0 0 0 1px var(--panel-gold)!important;border:none!important}
+      body #abilities .ability-table :is(th,td,table,.table-scroll){border-color:#d9b57588!important}
       #sky::before,#sky::after,#cup::before,#cup::after{content:none}
       #sky .track{position:absolute;display:block;max-width:none;pointer-events:none}
       #cup .track{inset:0;width:100%;height:100%}
