@@ -18,6 +18,8 @@
       body #player-dialog .player-panel,body #player-dialog .player-information,body #abilities .ability-table :is(.table-scroll,table,thead,tbody,tr,th,td){background:transparent!important}
       body #player-dialog .player-visual{background:#021523!important;box-shadow:inset 0 0 0 1px var(--panel-gold)!important;border:none!important}
       body #abilities .ability-table :is(th,td,table,.table-scroll){border-color:#d9b57588!important}
+      body #player-dialog{background:#03070d!important}
+      #sky #cup{mask-image:radial-gradient(ellipse 37% 41% at 50% 0%,black 86%,transparent 100%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201672%20940%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M296%20940L296%20928%20330%20912%20357%20903%20400%20892%20417%20891%20421%20864%20446%20831%20462%20823%20489%20819%20535%20804%20553%20783%20582%20767%20602%20771%20606%20746%20620%20747%20625%20744%20666%20745%20691%20752%20704%20742%20715%20739%20731%20746%20732%20726%20747%20707%20773%20705%20794%20713%20811%20715%20829%20710%20853%20714%20882%20710%20921%20721%20950%20732%20985%20745%20982%20766%201019%20759%201039%20762%201056%20759%201080%20775%201100%20778%201122%20796%201136%20820%201157%20848%201192%20842%201215%20853%201243%20868%201256%20885%201302%20890%201330%20899%201377%20929%201380%20940Z%22%2F%3E%3C%2Fsvg%3E");mask-size:100% 100%;mask-repeat:no-repeat;mask-composite:add}
       #sky::before,#sky::after,#cup::before,#cup::after{content:none}
       #sky .track{position:absolute;display:block;max-width:none;pointer-events:none}
       #cup .track{inset:0;width:100%;height:100%}
