@@ -68,3 +68,20 @@ body[data-view=home] #sky>.orbit{mask-image:linear-gradient(transparent 21%,#000
 #home .entry-grid{border-top:1px solid transparent;border-image:linear-gradient(90deg,#ffe7b4 0%,#ffc080 75%,#be804b 100%) 1}
 #home .entry-card{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,#ffe7b4 0%,#ffc080 75%,#be804b 100%) 1}
 }}
+
+/* 분류 3줄: 아래 줄로 갈수록 점점 어둡게(제목 앰버에서 이어지는 한 줄기 그라데이션) */
+#home .entry-card:nth-child(1):before{background-image:linear-gradient(172deg,#ffe7b4,#ffcf98)}
+#home .entry-card:nth-child(2):before{background-image:linear-gradient(172deg,#ffc080,#d99a5f)}
+#home .entry-card:nth-child(3):before{background-image:linear-gradient(172deg,#b97a45,#7d4a22)}
+#home .entry-card:nth-child(1):after{background:linear-gradient(90deg,#ffe7b4,#ffcf98)}
+#home .entry-card:nth-child(2):after{background:linear-gradient(90deg,#ffc080,#d99a5f)}
+#home .entry-card:nth-child(3):after{background:linear-gradient(90deg,#b97a45,#7d4a22)}
+@media not all and (max-aspect-ratio:1/1){@media not all and (max-width:860px){
+#home .entry-card:nth-child(1) .entry-card-title{background-image:linear-gradient(172deg,#ffe7b4,#ffcf98)}
+#home .entry-card:nth-child(2) .entry-card-title{background-image:linear-gradient(172deg,#ffc080,#d99a5f)}
+#home .entry-card:nth-child(3) .entry-card-title{background-image:linear-gradient(172deg,#b97a45,#7d4a22)}
+#home .entry-grid{border-image:linear-gradient(90deg,#ffe7b4,#ffdcab) 1}
+#home .entry-card:nth-child(1){border-image:linear-gradient(90deg,#ffcf98,#ffc080) 1}
+#home .entry-card:nth-child(2){border-image:linear-gradient(90deg,#d99a5f,#be804b) 1}
+#home .entry-card:nth-child(3){border-image:linear-gradient(90deg,#8f5a2c,#6e3f1c) 1}
+}}
