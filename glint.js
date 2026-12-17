@@ -33,6 +33,12 @@
       #sky::before,#sky::after,#cup::before,#cup::after{content:none}
 
 
+      body #sky::before{content:"";position:absolute;inset:0;width:auto;height:auto;animation:none;opacity:0;transition:opacity .74s ease-in-out;
+        background:radial-gradient(ellipse 85% 76% at 100% 106%,#fff 0%,#fffffff0 20%,#edf5f9bb 40%,#c6dae680 58%,#accadd28 80%,transparent 100%)}
+      body[data-view=home]:not(.hof-covering) #sky::before{opacity:1}
+      @media(max-aspect-ratio:1/1){
+        body #sky::before{background:radial-gradient(ellipse 136% 48% at 111% 108%,white 0%,#f1f7fcd6 33%,#d2e3ef66 61%,transparent 100%)}
+      }
       #sky .track{position:absolute;display:block;max-width:none;pointer-events:none}
       #cup .track{inset:0;width:100%;height:100%}
       #sky>.orbit{width:max(100vw,177.77778dvh);height:max(100dvh,56.25vw);top:50%;left:50%;transform:translate(-50%,-50%)}
