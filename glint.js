@@ -22,7 +22,10 @@
       #sky #cup{mask:none;background-size:0 0}
       #cup .photo{position:absolute;inset:0;background-image:inherit;background-size:100% 100%;background-repeat:no-repeat}
       #cup .ball-photo{mask-image:radial-gradient(ellipse 37% 41% at 50% 0%,black 86%,transparent 100%)}
-      #cup .stone-photo{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201672%20940%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2210%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20filter%3D%22url(%23b)%22%20d%3D%22M258%20965%20Q280%20916%20337%20900%20L406%20867%20430%20837%20483%20824%20535%20810%20580%20771%20608%20745%20662%20735%20704%20708%20753%20701%20Q850%20657%20973%20706%20L1041%20746%201083%20755%201135%20804%201160%20841%201230%20844%201340%20891%201410%20921%201440%20975Z%22%2F%3E%3C%2Fsvg%3E");mask-size:100% 100%}
+      #home[tabindex="-1"]:focus{outline:none}
+      body.hof-arriving #sky #cup{opacity:0}
+      body.hof-arriving.keep-bar>header{opacity:1}
+      #cup .stone-photo{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201672%20940%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2210%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22soft%22%20x%3D%22-35%25%22%20y%3D%22-70%25%22%20width%3D%22170%25%22%20height%3D%22240%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2225%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20opacity%3D%22.46%22%20filter%3D%22url(%23soft)%22%20transform%3D%22translate(0%20-8)%22%20d%3D%22M258%20965%20Q280%20916%20337%20900%20L406%20867%20430%20837%20483%20824%20535%20810%20580%20771%20608%20745%20662%20735%20704%20708%20753%20701%20Q850%20657%20973%20706%20L1041%20746%201083%20755%201135%20804%201160%20841%201230%20844%201340%20891%201410%20921%201440%20975Z%22%2F%3E%3Cpath%20filter%3D%22url(%23b)%22%20d%3D%22M258%20965%20Q280%20916%20337%20900%20L406%20867%20430%20837%20483%20824%20535%20810%20580%20771%20608%20745%20662%20735%20704%20708%20753%20701%20Q850%20657%20973%20706%20L1041%20746%201083%20755%201135%20804%201160%20841%201230%20844%201340%20891%201410%20921%201440%20975Z%22%2F%3E%3C%2Fsvg%3E");mask-size:100% 100%}
       @media(max-width:860px), (max-height:500px) and (pointer:coarse){
         #cup .ball-photo{transform:translateY(-2.5%)}
         #cup .stone-photo{transform:translateY(2.5%)}
@@ -112,7 +115,10 @@
       window.addEventListener('popstate',cancel);
       document.body.classList.add('hof-covering');
       try{
-        var outgoing=document.body.dataset.view==='home'?['#cup','#home']:['header','main','a.back'];
+        const fromHome=document.body.dataset.view==='home';
+        const keepBar=!fromHome && destination!=='#home';
+        document.body.classList.toggle('keep-bar',keepBar);
+        var outgoing=fromHome?['#cup','#home']:keepBar?['main','a.back']:['header','main','a.back'];
         await Promise.all(outgoing.map(s=>document.querySelector(s)).filter(el=>el&&el.getClientRects().length).map(function(el){
           return animate(el,[{opacity:1},{opacity:0}],{duration:el.id==='cup'?740:390,easing:'ease-in-out'});
         }));
@@ -126,7 +132,7 @@
         var destinationSection=document.querySelector(destination);
         var selector=destination==='#clubs'?'.team-toolbar,.club-group':
           destination==='#uniforms'?'.collection-toolbar,.uniform-group':':scope > *';
-        var targets=[document.querySelector('header')].concat(
+        var targets=(keepBar?[]:[document.querySelector('header')]).concat(
           destinationSection?Array.from(destinationSection.querySelectorAll(selector)):[]);
         if(destination==='#uniforms')targets.push(document.querySelector('#notes'));
         targets.push(document.querySelector('a.back'));
@@ -149,7 +155,7 @@
         if(!interrupted&&location.hash===previousHash){committing=true;go();committing=false;}
       }finally{
         
-        document.body.classList.remove('hof-covering','hof-arriving');
+        document.body.classList.remove('hof-covering','hof-arriving','keep-bar');
         effects.forEach(function(effect){effect.cancel();});
         window.removeEventListener('hashchange',cancel);
         window.removeEventListener('popstate',cancel);
