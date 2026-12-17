@@ -61,11 +61,11 @@ body[data-view=home] #sky>.orbit{mask-image:linear-gradient(transparent 21%,#000
 #cup{mask-image:linear-gradient(90deg,transparent 11%,#000 18% 82%,transparent 89%),linear-gradient(#000 31%,transparent 41% 63%,#000 75%);mask-image:radial-gradient(ellipse 37% 41% at 50% 0%,black 86%,transparent 100%),radial-gradient(ellipse 44% 39% at 50% 105%,black 79%,transparent 100%);mask-composite:add}
 
 /* 분류 3줄(CLUB·PLAYER·ABILITY): 제목 앰버 계열의 진한 금색 한 가지.
-   밝은 우하단 배경에서도 읽히도록 제목(#ffc080·#be804b)보다 한 단계 깊게 */
-#home .entry-card:before{color:#a9712f;-webkit-text-fill-color:#a9712f;text-shadow:0 1px 0 #fff3dc33,0 1px 3px #00182a59}
-#home .entry-card:after{background:#a9712f}
+   밝은 우하단 배경에서도 읽히도록 제목 금색(#ffc080)보다 조금 진하게 */
+#home .entry-card:before{color:#e6a35e;-webkit-text-fill-color:#e6a35e;text-shadow:0 1px 0 #fff3dc33,0 1px 3px #00182a59}
+#home .entry-card:after{background:#e6a35e}
 @media not all and (max-aspect-ratio:1/1){@media not all and (max-width:860px){
-#home .entry-card-title{color:#a9712f;-webkit-text-fill-color:#a9712f;text-shadow:0 1px 0 #fff3dc33,0 1px 3px #00182a59}
-#home .entry-grid{border-top-color:#a9712f}
-#home .entry-card{border-bottom-color:#a9712f}
+#home .entry-card-title{color:#e6a35e;-webkit-text-fill-color:#e6a35e;text-shadow:0 1px 0 #fff3dc33,0 1px 3px #00182a59}
+#home .entry-grid{border-top-color:#e6a35e}
+#home .entry-card{border-bottom-color:#e6a35e}
 }}
