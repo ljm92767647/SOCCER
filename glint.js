@@ -16,11 +16,13 @@
       body #club-dialog,body #player-dialog,body #abilities .ability-table{
         background:var(--panel-blue)!important;border:1px solid var(--panel-gold)!important;box-sizing:border-box;backdrop-filter:blur(12px)}
       body #player-dialog .player-panel,body #player-dialog .player-information,body #abilities .ability-table :is(.table-scroll,table,thead,tbody,tr,th,td){background:transparent!important}
-      body #player-dialog .player-visual{background:#021523!important;box-shadow:inset 0 0 0 1px var(--panel-gold)!important;border:none!important}
+      body #player-dialog .player-visual{background:#021523!important;box-shadow:inset 0 0 0 .4px #d9b575cc!important;border:none!important}
       body #abilities .ability-table :is(th,td,table,.table-scroll){border-color:#d9b57588!important}
-      body #player-dialog{background:#03070d!important}
+      body #player-dialog{border:0!important;box-shadow:inset 0 0 0 .4px #d9b575cc,0 40px 120px rgba(0,0,0,.72)!important;background:#03070d!important}
       #sky #cup{mask-image:radial-gradient(ellipse 37% 41% at 50% 0%,black 86%,transparent 100%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201672%20940%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M296%20940L296%20928%20330%20912%20357%20903%20400%20892%20417%20891%20421%20864%20446%20831%20462%20823%20489%20819%20535%20804%20553%20783%20582%20767%20602%20771%20606%20746%20620%20747%20625%20744%20666%20745%20691%20752%20704%20742%20715%20739%20731%20746%20732%20726%20747%20707%20773%20705%20794%20713%20811%20715%20829%20710%20853%20714%20882%20710%20921%20721%20950%20732%20985%20745%20982%20766%201019%20759%201039%20762%201056%20759%201080%20775%201100%20778%201122%20796%201136%20820%201157%20848%201192%20842%201215%20853%201243%20868%201256%20885%201302%20890%201330%20899%201377%20929%201380%20940Z%22%2F%3E%3C%2Fsvg%3E");mask-size:100% 100%;mask-repeat:no-repeat;mask-composite:add}
       #sky::before,#sky::after,#cup::before,#cup::after{content:none}
+      #sky #stone-shade{position:absolute;inset:0;background:radial-gradient(ellipse 67dvh 38dvh at 50% 100%,rgba(0,4,10,.88) 0%,rgba(0,6,14,.62) 56%,transparent 100%);opacity:0;transition:opacity .74s ease-in-out}
+      body[data-view=home]:not(.hof-covering) #sky #stone-shade{opacity:1}
       #sky .track{position:absolute;display:block;max-width:none;pointer-events:none}
       #cup .track{inset:0;width:100%;height:100%}
       #sky>.orbit{width:max(100vw,177.77778dvh);height:max(100dvh,56.25vw);top:50%;left:50%;transform:translate(-50%,-50%)}
@@ -33,6 +35,7 @@
       @media(prefers-reduced-motion:reduce){#sky .track{display:none}}
     `;
     document.head.append(style);
+    cup.insertAdjacentHTML('beforebegin','<div id="stone-shade"></div>');
     const paths=['M370 500a430 430 0 1 0 860 0a430 430 0 1 0-860 0','M-230 500a1030 435 0 1 0 2060 0a1030 435 0 1 0-2060 0','M-100 740Q800 -850 1700 740','M-100 300Q800 1900 1700 300'];
     const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
     const tracks=paths.map(d=>'<path d="'+d+'" stroke="#edc387" stroke-opacity=".31" stroke-width=".95"/>').join('');
