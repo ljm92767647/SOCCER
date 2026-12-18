@@ -45,6 +45,31 @@
       out[pos+3]=255*smooth(offset/1.3);
     }
   }
+  // Match the lower right bevel to a circular arc, fading back into both joints.
+  const src=out.slice();
+  const samples=[260.2,252.8,243.9,234.3,223.7,212,199.9,186.9,173.6,160.3,146.6];
+  for(let i=0;i<patch.width;i++){
+    const x=left+(i+.5)/scale;
+    if(x<580 || x>=780) continue;
+    const u=(x-580)/20, n=Math.floor(u), t=u-n;
+    const a=samples[n], b=samples[n+1];
+    const m=(b-(samples[n-1]??(2*a-b)))/2;
+    const k=((samples[n+2]??(2*b-a))-a)/2;
+    const seam=a+(b-a)*smooth(t)+t*(1-t)*(m*(1-t)-k*t);
+    const arc=Math.sqrt(675**2-(x-351.7)**2)-375.3;
+    const shift=(arc-seam)*smooth((x-580)/36)*smooth((780-x)/26);
+    for(let j=0;j<patch.height;j++){
+      const y=top+(j+.5)/scale, gap=seam-y;
+      const bend=shift*smooth((gap+22)/18)*smooth((48-gap)/28);
+      const shade=smooth((x-581)/70)*smooth((753-x)/51)*smooth((y-104)/48)*smooth((gap-12)/21);
+      const row=j+scale*(shade*12-bend);
+      const p=(j*patch.width+i)*4, q=(Math.floor(row)*patch.width+i)*4;
+      const f=row-Math.floor(row);
+      if(!bend && !shade)continue;
+      for(let c=0;c<3;c++)out[p+c]=src[q+c]*(1-f)+src[q+4*patch.width+c]*f;
+      out[p+3]=Math.max(out[p+3],255*smooth(Math.abs(bend)+shade));
+    }
+  }
   ctx.putImageData(pixels,0,0);
   patch.style.cssText='position:absolute;pointer-events:none;z-index:1;left:'+100*(813+540-left-w)/1626+'%;top:'+100*top/914+'%;width:'+100*w/1626+'%;height:'+100*h/914+'%;transform:scaleX(-1)';
   ball.append(patch);
