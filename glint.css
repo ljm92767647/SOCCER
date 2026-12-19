@@ -102,3 +102,7 @@ body[data-view=home] #sky>.orbit{mask-image:linear-gradient(transparent 21%,#000
 }
 
 @media (min-width:861px){body>header{box-sizing:border-box;width:100vw;max-width:none}html,body{overflow-x:clip}}
+
+/* 첫 화면 깜빡임 방지: glint.js 가 새 제목(svg.lettering)을 그려 넣기 전까지는
+   정적 HTML 의 옛 제목·메뉴를 그리지 않는다(:has 미지원 브라우저는 종전대로 표시) */
+#home:not(:has(#home-title svg.lettering)){visibility:hidden}
